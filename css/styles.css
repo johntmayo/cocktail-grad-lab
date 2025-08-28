@@ -1,0 +1,565 @@
+/* Cocktail Grad Lab - Complete Styling */
+
+:root {
+  --bg: #f7f8fb;
+  --panel: #ffffff;
+  --panel-2: #f3f6fa;
+  --text: #1f2a35;
+  --text-strong: #0a0f14;
+  --muted: #4a5b6b;
+  --accent: #7fd1ae;
+  --accent-2: #77a7ff;
+  --danger: #ff6b6b;
+  --ring: #e7ecf2;
+  --shadow: 0 4px 20px rgba(0,0,0,.08);
+  --radius: 14px;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #0f1214;
+  --panel: #151a1f;
+  --panel-2: #1b2128;
+  --text: #dbe1e8;
+  --text-strong: #ffffff;
+  --muted: #99a3ad;
+  --ring: #2a323a;
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+  color-scheme: dark;
+}
+
+/* Reset and base styles */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Inter, sans-serif;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* Hero section */
+.hero {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  padding: 48px 24px;
+  text-align: center;
+  color: white;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin: 0 0 16px;
+  font-weight: 700;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  margin: 0 0 24px;
+  opacity: 0.9;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Buttons */
+.btn {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-weight: 600;
+  background: transparent;
+  color: var(--text);
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.btn.primary {
+  background: white;
+  color: var(--accent);
+  border-color: white;
+}
+
+.btn.ghost {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.3);
+  color: white;
+}
+
+.btn.small {
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+.btn.danger {
+  border-color: var(--danger);
+  color: var(--danger);
+  background: transparent;
+}
+
+.btn:hover {
+  opacity: 0.8;
+  transform: translateY(-1px);
+}
+
+/* Toggle switch */
+.toggle {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+  color: rgba(255,255,255,0.9);
+}
+
+.toggle input {
+  accent-color: white;
+}
+
+/* Layout */
+.layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 24px;
+  max-width: 1400px;
+  margin: 24px auto;
+  padding: 0 24px;
+}
+
+/* Panels */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--ring);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+
+.panel h2 {
+  margin: 0 0 16px;
+  font-size: 18px;
+  color: var(--text-strong);
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Lesson list */
+.lesson-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lesson-list li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--panel-2);
+  border: 1px solid var(--ring);
+  padding: 12px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.lesson-list li:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.lesson-list li.active {
+  border-color: var(--accent);
+  background: rgba(127, 209, 174, 0.1);
+}
+
+.lesson-list .status {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Bar list */
+.bar-list {
+  display: grid;
+  gap: 8px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.bar-item {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 12px;
+  background: var(--panel-2);
+  border-radius: 6px;
+  transition: background-color 0.2s;
+}
+
+.bar-item:hover {
+  background: var(--ring);
+}
+
+.bar-item input {
+  accent-color: var(--accent);
+  margin: 0;
+}
+
+.bar-item label {
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Shopping list */
+.shopping-section {
+  margin: 16px 0;
+}
+
+.shopping-section strong {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text-strong);
+  font-size: 14px;
+}
+
+.shopping-current {
+  background: var(--panel-2);
+  border: 1px solid var(--ring);
+  border-radius: 8px;
+  padding: 12px;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.shopping-item {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: white;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.shopping-item.owned {
+  background: var(--muted);
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+
+/* Main content area */
+.content {
+  background: var(--panel);
+  border: 1px solid var(--ring);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  min-height: 500px;
+}
+
+.content h2 {
+  margin: 0 0 20px;
+  color: var(--text-strong);
+}
+
+.content ul {
+  line-height: 1.7;
+}
+
+/* Lesson content styles */
+.lesson-header {
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--ring);
+}
+
+.lesson-header h2 {
+  margin: 0 0 8px;
+  font-size: 1.8rem;
+}
+
+.unit-badge {
+  color: var(--accent);
+  font-weight: 600;
+  margin: 8px 0;
+  font-size: 0.9rem;
+}
+
+.goal {
+  margin: 16px 0;
+  font-size: 1rem;
+}
+
+.bottles-needed {
+  background: var(--panel-2);
+  padding: 16px;
+  border-radius: 8px;
+  margin-top: 16px;
+  border-left: 4px solid var(--accent);
+}
+
+/* Lesson content section */
+.lesson-section {
+  background: var(--panel-2);
+  padding: 24px;
+  border-radius: 12px;
+  margin: 2rem 0;
+}
+
+.lesson-section h3 {
+  margin: 0 0 16px;
+  color: var(--accent);
+}
+
+.lesson-content {
+  line-height: 1.6;
+  margin: 16px 0;
+}
+
+.lesson-content p {
+  margin: 16px 0;
+}
+
+.lesson-content strong {
+  color: var(--text-strong);
+}
+
+.key-points {
+  margin-top: 24px;
+  background: rgba(127, 209, 174, 0.1);
+  padding: 20px;
+  border-radius: 8px;
+  border-left: 4px solid var(--accent);
+}
+
+.key-points h4 {
+  margin: 0 0 12px;
+  color: var(--accent);
+}
+
+.key-points ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.key-points li {
+  margin: 8px 0;
+}
+
+/* Cocktails section */
+.cocktails-section {
+  margin: 2rem 0;
+}
+
+.cocktails-section h3 {
+  margin: 0 0 20px;
+  color: var(--text-strong);
+}
+
+.cocktail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+/* Cocktail cards */
+.cocktail-card {
+  background: var(--panel-2);
+  border: 1px solid var(--ring);
+  border-radius: 12px;
+  padding: 20px;
+  transition: all 0.2s;
+}
+
+.cocktail-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.cocktail-card.can-make {
+  border-color: var(--accent);
+  background: rgba(127, 209, 174, 0.05);
+}
+
+.cocktail-card h4 {
+  margin: 0 0 8px 0;
+  color: var(--text-strong);
+  font-size: 1.2rem;
+}
+
+.cocktail-meta {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 8px 0;
+}
+
+.can-make-status {
+  margin: 12px 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.cocktail-actions {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.tasting-notes {
+  width: 100%;
+  min-height: 60px;
+  background: var(--panel);
+  border: 1px solid var(--ring);
+  border-radius: 6px;
+  padding: 12px;
+  color: var(--text);
+  resize: vertical;
+  margin-top: 16px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.tasting-notes::placeholder {
+  color: var(--muted);
+}
+
+/* Modal styles */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-content {
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 32px;
+  max-width: 600px;
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: var(--shadow);
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  font-size: 24px;
+  cursor: pointer;
+  color: var(--muted);
+  background: none;
+  border: none;
+  padding: 4px;
+  line-height: 1;
+}
+
+.modal-close:hover {
+  color: var(--text);
+}
+
+/* Recipe sections in modal */
+.recipe-section {
+  margin: 20px 0;
+}
+
+.recipe-section:first-child {
+  margin-top: 0;
+}
+
+.recipe-section h4 {
+  margin: 0 0 8px 0;
+  color: var(--accent);
+  font-size: 1rem;
+}
+
+.recipe-section p {
+  margin: 8px 0;
+  line-height: 1.5;
+}
+
+.recipe-section ul {
+  margin: 8px 0;
+  padding-left: 20px;
+}
+
+.recipe-section li {
+  margin: 6px 0;
+  line-height: 1.4;
+}
+
+/* Responsive design */
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 0 16px;
+  }
+  
+  .hero {
+    padding: 32px 16px;
+  }
+  
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .btn {
+    text-align: center;
+  }
+  
+  .cocktail-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .modal-content {
+    padding: 24px;
+    margin: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .lesson-list li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .cocktail-actions {
+    flex-direction: column;
+  }
+  
+  .hero h1 {
+    font-size: 2rem;
+  }
+}

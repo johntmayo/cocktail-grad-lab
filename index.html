@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cocktail Grad Lab — Systematic Cocktail Education</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <h1>Cocktail Grad Lab</h1>
+    <p>Systematic cocktail education at your own pace</p>
+    <div class="hero-actions">
+      <button id="startBtn" class="btn primary">Start Learning</button>
+      <label class="toggle">
+        <input type="checkbox" id="themeToggle" aria-label="Toggle dark mode" />
+        <span>Dark Mode</span>
+      </label>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="panel">
+        <h2>Curriculum</h2>
+        <p class="muted">Unit 1: Foundations</p>
+        <ol id="lessonList" class="lesson-list"></ol>
+      </div>
+
+      <div class="panel">
+        <h2>My Bar</h2>
+        <p class="muted">Check off bottles as you acquire them. This updates what you can make throughout the curriculum.</p>
+        <div id="barList" class="bar-list"></div>
+        <button id="clearBar" class="btn small danger">Reset Bar</button>
+      </div>
+
+      <div class="panel">
+        <h2>Shopping</h2>
+        <p class="muted">Based on your current lesson and bar inventory.</p>
+        <div id="shoppingList"></div>
+      </div>
+    </aside>
+
+    <section class="content" id="content">
+      <h2>Welcome to Cocktail Grad Lab</h2>
+      <p>This is a systematic 12-lesson cocktail education program. Each lesson you'll:</p>
+      <ul>
+        <li><strong>Learn the theory</strong> - Why cocktails work, historical context, technique</li>
+        <li><strong>Add bottles strategically</strong> - Build your bar efficiently</li>
+        <li><strong>Practice classics</strong> - Master fundamental cocktails</li>
+        <li><strong>Develop your palate</strong> - Systematic tasting and evaluation</li>
+      </ul>
+      
+      <p>Start with Lesson 1 to begin your cocktail journey. Update "My Bar" as you acquire ingredients to track what you can make.</p>
+
+      <button class="btn primary" onclick="loadLesson(1)">Begin Lesson 1</button>
+    </section>
+  </main>
+
+  <!-- Modal for cocktail recipes -->
+  <div id="cocktail-modal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeCocktailModal()">&times;</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+  <script src="js/curriculum-1-4.js"></script>
+</body>
+</html>
