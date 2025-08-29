@@ -562,4 +562,179 @@ body {
   .hero h1 {
     font-size: 2rem;
   }
+  
+ 
+ /* Mobile-Optimized CSS - Tab Navigation Enhancement */
+/* Add this to existing styles.css or replace mobile sections */
+
+/* Mobile-first tab navigation */
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 0;
+    margin: 0;
+  }
+  
+  /* Hide desktop sidebar on mobile */
+  .sidebar {
+    display: none;
+  }
+  
+  /* Mobile tab navigation */
+  .mobile-tabs {
+    display: block;
+    background: var(--panel);
+    border-bottom: 1px solid var(--ring);
+    padding: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .mobile-tab-list {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    min-width: max-content;
+  }
+  
+  .mobile-tab {
+    flex-shrink: 0;
+    border: none;
+    background: transparent;
+    padding: 16px 20px;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    color: var(--muted);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  
+  .mobile-tab.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+    background: rgba(127, 209, 174, 0.05);
+  }
+  
+  .mobile-tab:hover {
+    color: var(--text);
+    background: var(--panel-2);
+  }
+  
+  /* Content area adjustments */
+  .content {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    margin: 0;
+  }
+  
+  /* Mobile panels - collapsible */
+  .mobile-panel-toggle {
+    display: block;
+    width: 100%;
+    background: var(--panel-2);
+    border: 1px solid var(--ring);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 16px 0;
+    cursor: pointer;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-strong);
+  }
+  
+  .mobile-panel-toggle:hover {
+    background: var(--ring);
+  }
+  
+  .mobile-panel-toggle::after {
+    content: '▼';
+    float: right;
+    transition: transform 0.2s;
+    color: var(--muted);
+  }
+  
+  .mobile-panel-toggle.collapsed::after {
+    transform: rotate(-90deg);
+  }
+  
+  .mobile-panel-content {
+    background: var(--panel);
+    border: 1px solid var(--ring);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+    display: none;
+  }
+  
+  .mobile-panel-content.expanded {
+    display: block;
+  }
+  
+  /* Adjust hero for mobile */
+  .hero {
+    padding: 32px 16px;
+  }
+  
+  .hero h1 {
+    font-size: 2rem;
+  }
+  
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  
+  .btn {
+    text-align: center;
+  }
+  
+  /* Mobile cocktail grid */
+  .cocktail-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .cocktail-card {
+    padding: 16px;
+  }
+  
+  .cocktail-actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  /* Modal adjustments */
+  .modal {
+    padding: 16px;
+  }
+  
+  .modal-content {
+    padding: 20px;
+    margin: 0;
+    max-height: 90vh;
+  }
+  
+  .modal-close {
+    top: 12px;
+    right: 16px;
+  }
+}
+
+/* Desktop-specific styles */
+@media (min-width: 901px) {
+  .mobile-tabs {
+    display: none;
+  }
+  
+  .mobile-panel-toggle,
+  .mobile-panel-content {
+    display: none;
+  }
+}
+  
 }
